@@ -211,6 +211,8 @@ pre_computed_hashes = [
     {"name": "spark2_5", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/XHToken/Spark-X2.5-1.7B", "chkhsh": "0a766d034107bc736a3f2dc4968fd62e54a3570f1454443e0c5a4cc6bd7941ed"},
     # k2-horizon variants
     {"name": "k2-horizon", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/IFM/K2-Horizon-0.9B", "chkhsh": "1f9825a388f700a6b591722f17d470cbbcf10973ece35d2fd14239a14110ae1a"},
+    # aurora2 splits single digits and then uses the gpt-2 byte-level regex, the same as smollm
+    {"name": "smollm", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/AuroraAI-Research/Aurora2-400M-A20M", "chkhsh": "edaa7d7357d33139cd667a2c7108dae248065d078b2b547d632f60999bd147f3"},
 ]
 
 

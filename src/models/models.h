@@ -1193,6 +1193,23 @@ struct llama_model_olmo2 : public llama_model_base {
     std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
 };
 
+struct llama_model_aurora2 : public llama_model_base {
+    llama_model_aurora2(const struct llama_model_params & params) : llama_model_base(params) {}
+    void load_arch_hparams(llama_model_loader & ml) override;
+    void load_arch_tensors(llama_model_loader & ml) override;
+
+    // bucket of the n-gram that ends at tok, prev holds the preceding tokens, nearest first
+    uint32_t ngram_bucket(uint32_t n, llama_token tok, const llama_token * prev) const;
+
+    struct graph : public llm_graph_context {
+        graph(const llama_model_aurora2 & model, const llm_graph_params & params);
+
+        ggml_tensor * build_ngram_embd(const llama_model_aurora2 & model) const;
+    };
+
+    std::unique_ptr<llm_graph_context> build_arch_graph(const llm_graph_params & params) const override;
+};
+
 struct llama_model_olmoe : public llama_model_base {
     llama_model_olmoe(const struct llama_model_params & params) : llama_model_base(params) {}
     void load_arch_hparams(llama_model_loader & ml) override;

@@ -738,6 +738,14 @@ static gguf_context_ptr get_gguf_ctx(const llm_arch arch, const bool moe, const 
         ms.add_kv(LLM_KV_ENGRAM_TOKEN_MAP,             token_map);
     }
 
+    if (arch == LLM_ARCH_AURORA2) {
+        ms.add_kv(LLM_KV_ATTENTION_GATE_INPUT_LENGTH,  uint32_t(12));
+        ms.add_kv(LLM_KV_NGRAM_EMBD_SIZES,             std::vector<uint32_t>({ 2, 3, 4 }));
+        ms.add_kv(LLM_KV_NGRAM_EMBD_LENGTH,            uint32_t(12));
+        ms.add_kv(LLM_KV_NGRAM_EMBD_BUCKET_COUNT,      uint32_t(128));
+        ms.add_kv(LLM_KV_NGRAM_EMBD_SEED,              uint32_t(1337));
+    }
+
     if (arch == LLM_ARCH_HRM_TEXT) {
         // 6 cache slots alias 2 physical blocks: 1 low-stack layer + 1 high-stack layer
         ms.add_kv(LLM_KV_HRM_LAYERS_PER_STACK, uint32_t(1));
@@ -1184,6 +1192,7 @@ static bool moe_mandatory(const llm_arch arch) {
         case LLM_ARCH_QWEN4EXP:
         case LLM_ARCH_PHIMOE:
         case LLM_ARCH_DBRX:
+        case LLM_ARCH_AURORA2:
         case LLM_ARCH_OLMOE:
         case LLM_ARCH_ARCTIC:
         case LLM_ARCH_DEEPSEEK:

@@ -389,6 +389,17 @@ struct llama_hparams {
     // scale of the hyper-connection post gate (DeepSeek-V4 hardcodes 2.0)
     float    hc_magnitude = 0.0f;
 
+    // aurora2: hashed n-gram embeddings added to the token embedding
+    uint32_t ngram_embd_n_sizes = 0;
+    uint32_t ngram_embd_length  = 0;
+    uint32_t ngram_embd_buckets = 0;
+    uint32_t ngram_embd_seed    = 0;
+    std::array<uint32_t, LLAMA_MAX_PLE_NGRAM> ngram_embd_sizes = {};
+    uint32_t n_attn_gate_inp    = 0;
+
+    // the KV cells have to keep the token ids
+    bool needs_token_history() const { return ple_n_heads > 0 || ngram_embd_n_sizes > 0; }
+
     uint32_t ple_ngram_size      = 0;
     uint32_t ple_heads_per_ngram = 0;
     uint32_t ple_conv_kernel     = 0;

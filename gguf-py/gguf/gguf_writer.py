@@ -1189,6 +1189,21 @@ class GGUFWriter:
     def add_ple_layers(self, values: Sequence[int]) -> None:
         self.add_array(Keys.PerLayerEmbedding.LAYERS.format(arch=self.arch), values)
 
+    def add_ngram_embedding_sizes(self, sizes: Sequence[int]) -> None:
+        self.add_array(Keys.NgramEmbedding.SIZES.format(arch=self.arch), sizes)
+
+    def add_ngram_embedding_length(self, value: int) -> None:
+        self.add_uint32(Keys.NgramEmbedding.LENGTH.format(arch=self.arch), value)
+
+    def add_ngram_embedding_bucket_count(self, value: int) -> None:
+        self.add_uint32(Keys.NgramEmbedding.BUCKET_COUNT.format(arch=self.arch), value)
+
+    def add_ngram_embedding_seed(self, value: int) -> None:
+        self.add_uint32(Keys.NgramEmbedding.SEED.format(arch=self.arch), value)
+
+    def add_attention_gate_input_length(self, value: int) -> None:
+        self.add_uint32(Keys.Attention.GATE_INPUT_LENGTH.format(arch=self.arch), value)
+
     def add_ple_ngram_size(self, value: int) -> None:
         self.add_uint32(Keys.PerLayerEmbedding.NGRAM_SIZE.format(arch=self.arch), value)
 

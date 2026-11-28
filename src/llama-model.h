@@ -277,6 +277,11 @@ struct llama_layer_switch_lora {
 };
 
 struct llama_layer {
+    // aurora2
+    struct ggml_tensor * attn_skip_mix  = nullptr;
+    struct ggml_tensor * attn_value_mix = nullptr;
+    struct ggml_tensor * attn_head_gate = nullptr;
+
     // normalization
     struct ggml_tensor * attn_norm       = nullptr;
     struct ggml_tensor * attn_norm_b     = nullptr;
@@ -907,6 +912,7 @@ struct llama_model {
     // gemma3n altup
     struct ggml_tensor * altup_proj           = nullptr;
     struct ggml_tensor * altup_unembd_proj    = nullptr;
+    struct ggml_tensor * ngram_embd_gate    = nullptr; // aurora2
     struct ggml_tensor * per_layer_tok_embd   = nullptr;
     struct ggml_tensor * per_layer_tok_embd_s = nullptr; // optional scalar scale of an FP8 table
     float per_layer_tok_embd_scale            = 1.0f;    // value of per_layer_tok_embd_s, read after load

@@ -192,6 +192,7 @@ class Keys:
         ROUTER_GAIN          = "{arch}.adapters.router_gain"
 
     class Attention:
+        GATE_INPUT_LENGTH                 = "{arch}.attention.gate_input_length"
         HEAD_COUNT                   = "{arch}.attention.head_count"
         HEAD_COUNT_KV                = "{arch}.attention.head_count_kv"
         MAX_ALIBI_BIAS               = "{arch}.attention.max_alibi_bias"
@@ -273,6 +274,12 @@ class Keys:
     class Engram:  # deepseek41; the table uses the PerLayerEmbedding keys
         PAD_TOKEN_ID          = "{arch}.engram.pad_token_id"
         TOKEN_MAP             = "{arch}.engram.token_map"
+
+    class NgramEmbedding:
+        SIZES        = "{arch}.ngram_embedding.sizes"
+        LENGTH       = "{arch}.ngram_embedding.length"
+        BUCKET_COUNT = "{arch}.ngram_embedding.bucket_count"
+        SEED         = "{arch}.ngram_embedding.seed"
 
     class PerLayerEmbedding:
         LAYERS             = "{arch}.ple.layers"
@@ -690,6 +697,7 @@ class MODEL_ARCH(IntEnum):
     OLMO             = auto()
     OLMO2            = auto()
     OLMOE            = auto()
+    AURORA2          = auto()
     MUSE_GLIMMER     = auto()
     MUSE_SPARK       = auto()
     OPENELM          = auto()
@@ -948,6 +956,11 @@ class MODEL_TENSOR(IntEnum):
     ATTN_VRES_LAMBDA     = auto()
     PER_LAYER_TOKEN_EMBD = auto() # gemma3n
     PER_LAYER_MODEL_PROJ = auto() # gemma3n
+    NGRAM_EMBD_PROJ      = auto() # aurora2
+    NGRAM_EMBD_GATE      = auto() # aurora2
+    ATTN_SKIP_MIX        = auto() # aurora2
+    ATTN_VALUE_MIX       = auto() # aurora2
+    ATTN_HEAD_GATE       = auto() # aurora2
     PER_LAYER_INP_GATE   = auto() # gemma3n
     PER_LAYER_PROJ       = auto() # gemma3n
     PER_LAYER_PROJ_NORM  = auto() # gemma3n
@@ -1720,6 +1733,7 @@ MODEL_ARCH_NAMES: dict[MODEL_ARCH, str] = {
     MODEL_ARCH.OLMO:             "olmo",
     MODEL_ARCH.OLMO2:            "olmo2",
     MODEL_ARCH.OLMOE:            "olmoe",
+    MODEL_ARCH.AURORA2:          "aurora2",
     MODEL_ARCH.MUSE_GLIMMER:     "muse-glimmer",
     MODEL_ARCH.MUSE_SPARK:       "muse-spark",
     MODEL_ARCH.OPENELM:          "openelm",
@@ -1977,6 +1991,11 @@ TENSOR_NAMES: dict[MODEL_TENSOR, str] = {
     MODEL_TENSOR.ATTN_VRES_LAMBDA:          "blk.{bid}.attn_vres_lambda",
     MODEL_TENSOR.PER_LAYER_TOKEN_EMBD:      "per_layer_token_embd",           # gemma3n
     MODEL_TENSOR.PER_LAYER_MODEL_PROJ:      "per_layer_model_proj",           # gemma3n
+    MODEL_TENSOR.NGRAM_EMBD_PROJ:           "ngram_embd_proj",                # aurora2
+    MODEL_TENSOR.NGRAM_EMBD_GATE:           "ngram_embd_gate",                # aurora2
+    MODEL_TENSOR.ATTN_SKIP_MIX:             "blk.{bid}.attn_skip_mix",        # aurora2
+    MODEL_TENSOR.ATTN_VALUE_MIX:            "blk.{bid}.attn_value_mix",       # aurora2
+    MODEL_TENSOR.ATTN_HEAD_GATE:            "blk.{bid}.attn_head_gate",       # aurora2
     MODEL_TENSOR.PER_LAYER_PROJ_NORM:       "per_layer_proj_norm",            # gemma3n
     MODEL_TENSOR.ALTUP_UNEMBD_PROJ:         "altup_unembd_proj",              # gemma3n
     MODEL_TENSOR.ALTUP_PROJ:                "altup_proj",                     # gemma3n
@@ -4659,6 +4678,31 @@ MODEL_TENSORS: dict[MODEL_ARCH, list[MODEL_TENSOR]] = {
         MODEL_TENSOR.FFN_UP,
         MODEL_TENSOR.OUTPUT_NORM,
         MODEL_TENSOR.OUTPUT,
+    ],
+    MODEL_ARCH.AURORA2: [
+        MODEL_TENSOR.TOKEN_EMBD,
+        MODEL_TENSOR.PER_LAYER_TOKEN_EMBD,
+        MODEL_TENSOR.NGRAM_EMBD_PROJ,
+        MODEL_TENSOR.NGRAM_EMBD_GATE,
+        MODEL_TENSOR.OUTPUT_NORM,
+        MODEL_TENSOR.ATTN_SKIP_MIX,
+        MODEL_TENSOR.ATTN_NORM,
+        MODEL_TENSOR.ATTN_Q,
+        MODEL_TENSOR.ATTN_K,
+        MODEL_TENSOR.ATTN_V,
+        MODEL_TENSOR.ATTN_OUT,
+        MODEL_TENSOR.ATTN_Q_NORM,
+        MODEL_TENSOR.ATTN_K_NORM,
+        MODEL_TENSOR.ATTN_HEAD_GATE,
+        MODEL_TENSOR.ATTN_VALUE_MIX,
+        MODEL_TENSOR.FFN_NORM,
+        MODEL_TENSOR.FFN_GATE_SHEXP,
+        MODEL_TENSOR.FFN_UP_SHEXP,
+        MODEL_TENSOR.FFN_DOWN_SHEXP,
+        MODEL_TENSOR.FFN_GATE_INP,
+        MODEL_TENSOR.FFN_GATE_EXP,
+        MODEL_TENSOR.FFN_UP_EXP,
+        MODEL_TENSOR.FFN_DOWN_EXP,
     ],
     MODEL_ARCH.OLMOE: [
         MODEL_TENSOR.TOKEN_EMBD,

@@ -408,6 +408,16 @@ void llama_model_saver::add_kv_from_model() {
                 hparams.ple_head_vocab_sizes.begin() + hparams.ple_n_modules*hparams.ple_n_heads));
     }
 
+    if (hparams.ngram_embd_n_sizes > 0) {
+        add_kv(LLM_KV_NGRAM_EMBD_SIZES,            std::vector<uint32_t>(
+                hparams.ngram_embd_sizes.begin(),
+                hparams.ngram_embd_sizes.begin() + hparams.ngram_embd_n_sizes));
+        add_kv(LLM_KV_NGRAM_EMBD_LENGTH,           hparams.ngram_embd_length);
+        add_kv(LLM_KV_NGRAM_EMBD_BUCKET_COUNT,     hparams.ngram_embd_buckets);
+        add_kv(LLM_KV_NGRAM_EMBD_SEED,             hparams.ngram_embd_seed);
+        add_kv(LLM_KV_ATTENTION_GATE_INPUT_LENGTH, hparams.n_attn_gate_inp);
+    }
+
     const float rope_scaling_factor = hparams.rope_freq_scale_train == 1.0f ? 0.0f : 1.0f/hparams.rope_freq_scale_train;
 
     add_kv(LLM_KV_ROPE_DIMENSION_COUNT,              hparams.n_rot_full);
@@ -574,6 +584,7 @@ void llama_model_saver::add_tensors_from_model() {
     add_tensor(model->per_layer_tok_embd_s);
     add_tensor(model->per_layer_model_proj);
     add_tensor(model->per_layer_proj_norm);
+    add_tensor(model->ngram_embd_gate);
     add_tensor(model->value_embd);
     add_tensor(model->hc_head_norm);
     add_tensor(model->hc_head_down);

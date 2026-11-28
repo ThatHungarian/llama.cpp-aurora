@@ -2308,6 +2308,9 @@ class TextModel(ModelBase):
         if chkhsh == "1f9825a388f700a6b591722f17d470cbbcf10973ece35d2fd14239a14110ae1a":
             # ref: https://huggingface.co/IFM/K2-Horizon-0.9B
             res = "k2-horizon"
+        if chkhsh == "edaa7d7357d33139cd667a2c7108dae248065d078b2b547d632f60999bd147f3":
+            # ref: https://huggingface.co/AuroraAI-Research/Aurora2-400M-A20M
+            res = "smollm"
         if chkhsh == "0ef9807a4087ebef797fc749390439009c3b9eda9ad1a097abbe738f486c01e5":
             # ref: https://huggingface.co/meta-llama/Meta-Llama-3-8B
             res = "llama-bpe"
