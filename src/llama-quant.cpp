@@ -324,6 +324,9 @@ static bool tensor_allows_quantization(const llama_model_quantize_params * param
     // these are not too big so keep them as it is
     quantize &= name.find("per_layer_model_proj") == std::string::npos;
 
+    // do not quantize the small per-head attention gates (aurora2, aurora25)
+    quantize &= name.find("attn_head_gate.weight") == std::string::npos;
+
     // limite: very small gates and dense connection mixers
     if (arch == LLM_ARCH_LIMITE) {
         quantize &= name.find("attn_gate.weight")    == std::string::npos;

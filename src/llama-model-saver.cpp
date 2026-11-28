@@ -415,6 +415,9 @@ void llama_model_saver::add_kv_from_model() {
         add_kv(LLM_KV_NGRAM_EMBD_LENGTH,           hparams.ngram_embd_length);
         add_kv(LLM_KV_NGRAM_EMBD_BUCKET_COUNT,     hparams.ngram_embd_buckets);
         add_kv(LLM_KV_NGRAM_EMBD_SEED,             hparams.ngram_embd_seed);
+    }
+
+    if (hparams.n_attn_gate_inp > 0) {
         add_kv(LLM_KV_ATTENTION_GATE_INPUT_LENGTH, hparams.n_attn_gate_inp);
     }
 

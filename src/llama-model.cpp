@@ -201,6 +201,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_olmoe(params);
         case LLM_ARCH_AURORA2:
             return new llama_model_aurora2(params);
+        case LLM_ARCH_AURORA25:
+            return new llama_model_aurora25(params);
         case LLM_ARCH_MUSE_GLIMMER:
             return new llama_model_muse_glimmer(params);
         case LLM_ARCH_MUSE_SPARK:
@@ -3864,6 +3866,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
         case LLM_ARCH_RICURSIVE:
         case LLM_ARCH_OLMO2:
         case LLM_ARCH_AURORA2:
+        case LLM_ARCH_AURORA25:
         case LLM_ARCH_OLMOE:
         case LLM_ARCH_PHI2:
         case LLM_ARCH_PHI3:

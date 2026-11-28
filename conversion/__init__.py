@@ -25,6 +25,8 @@ TEXT_MODEL_MAP: dict[str, str] = {
     "ApertusForCausalLM": "llama",
     "ArceeForCausalLM": "llama",
     "ArcticForCausalLM": "arctic",
+    "Aurora2.5ForCausalLM": "aurora25",
+    "Aurora25ForCausalLM": "aurora25",
     "Aurora2ForCausalLM": "aurora2",
     "AudioFlamingo3ForConditionalGeneration": "qwen",
     "BaiChuanForCausalLM": "baichuan",

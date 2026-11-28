@@ -738,8 +738,11 @@ static gguf_context_ptr get_gguf_ctx(const llm_arch arch, const bool moe, const 
         ms.add_kv(LLM_KV_ENGRAM_TOKEN_MAP,             token_map);
     }
 
-    if (arch == LLM_ARCH_AURORA2) {
+    if (arch == LLM_ARCH_AURORA2 || arch == LLM_ARCH_AURORA25) {
         ms.add_kv(LLM_KV_ATTENTION_GATE_INPUT_LENGTH,  uint32_t(12));
+    }
+
+    if (arch == LLM_ARCH_AURORA2) {
         ms.add_kv(LLM_KV_NGRAM_EMBD_SIZES,             std::vector<uint32_t>({ 2, 3, 4 }));
         ms.add_kv(LLM_KV_NGRAM_EMBD_LENGTH,            uint32_t(12));
         ms.add_kv(LLM_KV_NGRAM_EMBD_BUCKET_COUNT,      uint32_t(128));
@@ -1193,6 +1196,7 @@ static bool moe_mandatory(const llm_arch arch) {
         case LLM_ARCH_PHIMOE:
         case LLM_ARCH_DBRX:
         case LLM_ARCH_AURORA2:
+        case LLM_ARCH_AURORA25:
         case LLM_ARCH_OLMOE:
         case LLM_ARCH_ARCTIC:
         case LLM_ARCH_DEEPSEEK:
