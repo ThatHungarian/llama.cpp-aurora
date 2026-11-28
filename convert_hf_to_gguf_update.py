@@ -213,6 +213,8 @@ pre_computed_hashes = [
     {"name": "k2-horizon", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/IFM/K2-Horizon-0.9B", "chkhsh": "1f9825a388f700a6b591722f17d470cbbcf10973ece35d2fd14239a14110ae1a"},
     # aurora2 splits single digits and then uses the gpt-2 byte-level regex, the same as smollm
     {"name": "smollm", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/AuroraAI-Research/Aurora2-400M-A20M", "chkhsh": "edaa7d7357d33139cd667a2c7108dae248065d078b2b547d632f60999bd147f3"},
+    # aurora2.5 has its own vocabulary with the same splitting rules
+    {"name": "smollm", "tokt": TOKENIZER_TYPE.BPE, "repo": "https://huggingface.co/AuroraAI-Research/Aurora2.5-400M-A20M", "chkhsh": "0e8f4a14ab0ca16be9d6699311d8a408226044899d5815e2b1886d451680aa6e"},
 ]
 
 
